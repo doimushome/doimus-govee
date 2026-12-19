@@ -1,0 +1,24 @@
+{
+  "schema": {
+    "type": "object",
+    "properties": {
+      "apiKey": {
+        "title": "Govee API Key",
+        "type": "string",
+        "format": "password",
+        "required": true,
+        "helpUrl": "https://developer.govee.com/",
+        "description": "Get your API key from the Govee developer portal."
+      },
+      "pollInterval": {
+        "title": "Poll Interval (seconds)",
+        "type": "integer",
+        "default": 30,
+        "minimum": 10,
+        "maximum": 3600,
+        "advanced": true,
+        "description": "How often to refresh device state from the cloud."
+      }
+    }
+  }
+}
