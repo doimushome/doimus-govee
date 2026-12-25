@@ -139,8 +139,7 @@ function parseState(properties) {
   const state = {};
   if (!Array.isArray(properties)) return state;
 
-  for (let i = 0; i < properties.length; i++) {
-    const prop = properties[i];
+  for (const prop of properties) {
     if (!prop || typeof prop !== "object") continue;
     const key = Object.keys(prop)[0];
     const val = prop[key];
@@ -211,15 +210,11 @@ module.exports = {
         return;
       }
 
-      for (let i = 0; i < deviceList.length; i++) {
-        const d = deviceList[i];
+      for (const d of deviceList) {
         const mac = d.device;
         const model = d.model;
         const name = d.deviceName || "Govee " + model;
-        const supportCmds = d.supportCmds || [];
-        const cmds = supportCmds.map(function (c) {
-          return c.toLowerCase();
-        });
+        const cmds = (d.supportCmds || []).map((c) => c.toLowerCase());
         const { type, caps } = deviceProfile(cmds, model, name);
         const deviceId = "govee-" + mac.replace(/:/g, "").toLowerCase();
         const useDirectKelvin = cmds.includes("colortemperaturek");
@@ -232,11 +227,8 @@ module.exports = {
         };
         const initialState = { on: false };
         if (type === "light") {
-          for (let i = 0; i < caps.length; i++) {
-            const cap = caps[i];
-            if (Object.prototype.hasOwnProperty.call(LIGHT_DEFAULTS, cap)) {
-              initialState[cap] = LIGHT_DEFAULTS[cap];
-            }
+          for (const cap of caps) {
+            if (Object.hasOwn(LIGHT_DEFAULTS, cap)) initialState[cap] = LIGHT_DEFAULTS[cap];
           }
         }
 
