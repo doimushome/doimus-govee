@@ -1,6 +1,6 @@
 {
   "name": "doimus-govee",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "description": "Doimus plugin for Govee smart devices (LED strips, bulbs, plugs) via Govee HTTP API",
   "license": "MIT",
   "author": "Matteo Crippa",
